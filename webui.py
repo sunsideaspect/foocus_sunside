@@ -278,7 +278,7 @@ with shared.gradio_root:
                     value=False,
                     container=False,
                     elem_classes='min_check',
-                    visible=SUNSIDE_PRODUCT,
+                    visible=False,
                 )
                 advanced_checkbox = gr.Checkbox(label='Advanced', value=modules.config.default_advanced_checkbox, container=False, elem_classes='min_check')
 
