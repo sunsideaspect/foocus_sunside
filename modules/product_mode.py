@@ -1,4 +1,4 @@
-"""Sunside product-mode helpers: slim styles and sizes."""
+"""Sunside product-mode helpers: realistic home-photo styles and sizes."""
 from __future__ import annotations
 
 import os
@@ -11,7 +11,7 @@ PRODUCT_STYLE_FILES = (
     'sdxl_styles_fooocus.json',
 )
 
-# From Fooocus pack keep only Semi Realistic in product mode
+# Keep one neutral Fooocus quality preset; Sunside styles define the photographic capture look.
 PRODUCT_FOOOCUS_ALLOW = {
     'Fooocus Semi Realistic',
 }
