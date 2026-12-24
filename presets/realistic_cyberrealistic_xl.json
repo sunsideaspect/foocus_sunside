@@ -21,23 +21,23 @@
         [
             false,
             "None",
-            1.0
+            1
         ],
         [
             false,
             "None",
-            1.0
+            1
         ]
     ],
-    "default_cfg_scale": 4.0,
-    "default_sample_sharpness": 1.0,
+    "default_cfg_scale": 4,
+    "default_sample_sharpness": 1,
     "default_sampler": "dpmpp_2m_sde_gpu",
     "default_scheduler": "karras",
     "default_performance": "Quality",
     "default_prompt": "",
-    "default_prompt_negative": "studio lighting, softbox, cinematic, airbrushed, polished, glamour, plastic skin, waxy skin, doll face, bad anatomy, extra limbs, deformed, bad hands, lowres, blurry, jpeg artifacts, watermark, text, cartoon, anime, cgi, tattoo, tattoos, tattooed, inked, body ink, tribal tattoo, sleeve tattoo, neck tattoo, face tattoo, hand tattoo, writing on skin",
+    "default_prompt_negative": "studio lighting, softbox, cinematic color grading, airbrushed, polished, glamour retouching, plastic skin, waxy skin, doll face, bad anatomy, extra limbs, deformed, bad hands, lowres, watermark, text, cartoon, anime, cgi, 3d render, tattoo, tattoos, body ink",
     "default_styles": [
-        "Fooocus Semi Realistic"
+        "Sunside Home Natural"
     ],
     "default_aspect_ratio": "768*1344",
     "available_aspect_ratios": [
