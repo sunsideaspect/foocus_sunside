@@ -1,54 +1,34 @@
 # Sunside Visual Factory
 
-Форк [Fooocus](https://github.com/lllyasviel/Fooocus) → **продакшн-фабрика** реалістичних NSFW / amateur кадрів (Colab).
+Fork [Fooocus](https://github.com/lllyasviel/Fooocus) with Sunside product mode, character anchors, styles and custom generation workflow.
 
-**Репозиторій:** https://github.com/sunsideaspect/foocus_sunside  
+**Repository:** https://github.com/sunsideaspect/foocus_sunside
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sunsideaspect/foocus_sunside/blob/main/fooocus_colab.ipynb)
+## Google Colab
 
-**FLUX.2 Klein 4B (окремий Colab):**  
-[![FLUX Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sunsideaspect/foocus_sunside/blob/main/flux2_klein_colab.ipynb)
+[![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/sunsideaspect/foocus_sunside/blob/main/fooocus_colab.ipynb)
 
-## Швидкий старт (Colab)
+Use the **main Fooocus Colab** for the standard Sunside workflow. Select a GPU runtime, restart the session, then run all cells in order. On first launch, dependencies and model files are installed/downloaded automatically.
 
-1. **Runtime → GPU** → **Restart session**
-2. **Run all** (10–20 хв перший раз)
-3. Дочекайся **`App started successful`**
-4. Відкрий **`https://….gradio.live`**
+- [Stable Colab notebook](fooocus_colab.ipynb)
+- [FLUX.2 Klein 4B (separate architecture and notebook)](flux2_klein_colab.ipynb)
+- [Sola Face LoRA training notebook](sola_face_lora_colab.ipynb)
+- [Sola LoRA inference notebook](sola_sunside_colab.ipynb)
 
-### Simple flow
-**Prompt** (сцена/поза/кадр) → **Character** (опційно, лише вигляд) → **Style look** → **Size** → **Generate**
+Do not combine cells from different notebooks in one Colab runtime. In particular, the FLUX notebook has a separate Diffusers stack, and the LoRA training notebook installs a separate Kohya environment.
 
-## Product mode (за замовчуванням)
+## Sunside Product mode
 
-- Одна модель: **CyberRealistic XL** + emotional / face / body LoRA
-- **Prompt** — головне; стилі лише look (не сцена)
-- Чекбокс **Character**: Aria / Mila / Vera (якір зовнішності)
-- **Size**: Story / Square / Landscape / Landing / Custom W×H
-- Black Out NSFW вимкнено
-- Імена файлів: `aria_phone_raw_….png`
+- CyberRealistic XL preset with configured SDXL LoRAs.
+- Prompt describes the scene; Character is an optional appearance anchor.
+- Styles modify visual look.
+- Story, square, landscape and landing aspect ratios.
+- Gallery Vary uses Fooocus UOV to create whole-frame variations.
 
-Повний Fooocus UI: `--disable-sunside-product` або `SUNSIDE_PRODUCT=0`.
+Face swap / face-lock is disabled in the Colab product workflow because it can exceed Colab memory limits. Use character anchors and compatible LoRAs for more consistent appearance.
 
-Деталі: [docs/SUNSIDE_PRODUCT.md](docs/SUNSIDE_PRODUCT.md)
+## Full Fooocus UI
 
-## Characters
+The full UI can be enabled with `--disable-sunside-product` or `SUNSIDE_PRODUCT=0`.
 
-```
-characters/<id>/character.json
-characters/<id>/anchor.txt
-characters/<id>/negative.txt
-characters/<id>/preview.jpg
-characters/<id>/face_ref.jpg   # optional → Face pass
-```
-
-## Face consistency
-
-**FaceSwap / face-inpaint вимкнено** (OOM / «наклейка» голови).
-
-**Vary:** клікни фото в галереї → **Vary** (Subtle/Strong). Робить варіації **цілого кадру** через Fooocus UOV. Кількість = Image Number. Промпт/стиль/персонаж лишаються.
-
-Однаковість: Character anchor + промпт + face LoRA.
-## Прапорці запуску
-
-`--disable-censor` · `--disable-pro-mode` · `--disable-preset-selection` · product ON by default
+See [docs/SUNSIDE_PRODUCT.md](docs/SUNSIDE_PRODUCT.md) for product-mode details.
