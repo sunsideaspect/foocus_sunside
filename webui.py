@@ -205,7 +205,7 @@ with shared.gradio_root:
                 with gr.Column(scale=17):
                     prompt = gr.Textbox(
                         show_label=False,
-                        placeholder="Prompt: сцена, поза, кадр, одяг — головне. Character лише якір зовнішності." if SUNSIDE_PRODUCT else "Type prompt here or paste parameters.",
+                        placeholder="Prompt: опиши сцену, позу, одяг, емоцію та деталі кімнати. Обери стиль фото окремо." if SUNSIDE_PRODUCT else "Type prompt here or paste parameters.",
                         elem_id='positive_prompt',
                                         autofocus=True, lines=3)
 
@@ -787,12 +787,12 @@ with shared.gradio_root:
             with gr.Tab(label='Styles', elem_classes=['style_selections_tab']):
                 if SUNSIDE_PRODUCT:
                     gr.Markdown(
-                        '**1 Sunside-стиль = тип зйомки** (додається до твого промпту).\n\n'
-                        '- Selfie / Mirror / Send Nudes → телефон в обличчя\n'
-                        '- Hidden Camera / Doorway / Shower Peek → підгляд / CCTV\n'
-                        '- Tripod → full body зі штатива\n'
-                        '- Hover на стиль → короткий опис\n'
-                        '- Сцена й поза — у **Prompt**; стиль — як і звідки знято'
+                        '**Обери один стиль зйомки** — він задає вигляд домашнього фото.\\n\\n'
+                        '- Home Natural / Bedroom / Bathroom → звичайні домашні фото\\n'
+                        '- Mirror Selfie / Expressive Selfie → селфі з телефона\\n'
+                        '- Window Light / Cozy Evening / Phone Flash → освітлення\\n'
+                        '- Casual Full Body / Close-up → кадрування\\n'
+                        '- Сцена, дія, поза й деталі — у **Prompt**; стиль визначає фотоподачу'
                     )
                 style_sorter.try_load_sorted_styles(
                     style_names=legal_style_names,
