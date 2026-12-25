@@ -49,6 +49,7 @@ from modules.product_mode import (
 from modules.characters import character_choices, get_by_name, load_characters
 
 SUNSIDE_PRODUCT = is_product_mode()
+from modules.luna import enabled as luna_enabled
 if SUNSIDE_PRODUCT:
     print('[Sunside] Product mode enabled')
     # Prefer uncensor in product builds
@@ -183,9 +184,13 @@ title = f'Sunside {fooocus_version.version}' if SUNSIDE_PRODUCT else f'Fooocus {
 if isinstance(args_manager.args.preset, str):
     title += ' ' + args_manager.args.preset
 
+if luna_enabled():
+    title = 'LUNA by Sunside'
 shared.gradio_root = gr.Blocks(title=title).queue()
 
 with shared.gradio_root:
+    if luna_enabled():
+        gr.Markdown("### 🌙 LUNA by Sunside  ·  IP-Adapter Face\nЕталон активний. Введи сцену англійською. Один кадр за запуск.")
     currentTask = gr.State(worker.AsyncTask(args=[]))
     inpaint_engine_state = gr.State('empty')
     with gr.Row():
@@ -205,7 +210,7 @@ with shared.gradio_root:
                 with gr.Column(scale=17):
                     prompt = gr.Textbox(
                         show_label=False,
-                        placeholder="Prompt: сцена, поза, кадр, одяг — головне. Character лише якір зовнішності." if SUNSIDE_PRODUCT else "Type prompt here or paste parameters.",
+                        placeholder="Scene, outfit, light, camera angle…" if luna_enabled() else "Prompt: сцена, поза, кадр, одяг — головне. Character лише якір зовнішності." if SUNSIDE_PRODUCT else "Type prompt here or paste parameters.",
                         elem_id='positive_prompt',
                                         autofocus=True, lines=3)
 
@@ -265,7 +270,7 @@ with shared.gradio_root:
                 )
 
             with gr.Row(elem_classes='advanced_check_row'):
-                input_image_checkbox = gr.Checkbox(label='Input Image', value=modules.config.default_image_prompt_checkbox, container=False, elem_classes='min_check')
+                input_image_checkbox = gr.Checkbox(label='Input Image', visible=not luna_enabled(), value=modules.config.default_image_prompt_checkbox, container=False, elem_classes='min_check')
                 enhance_checkbox = gr.Checkbox(
                     label='Enhance',
                     value=False if SUNSIDE_PRODUCT else modules.config.default_enhance_checkbox,
@@ -278,7 +283,7 @@ with shared.gradio_root:
                     value=False,
                     container=False,
                     elem_classes='min_check',
-                    visible=SUNSIDE_PRODUCT,
+                    visible=SUNSIDE_PRODUCT and not luna_enabled(),
                 )
                 advanced_checkbox = gr.Checkbox(label='Advanced', value=modules.config.default_advanced_checkbox, container=False, elem_classes='min_check')
 
@@ -382,7 +387,7 @@ with shared.gradio_root:
                                         ip_type.change(lambda x: flags.default_parameters[x], inputs=[ip_type], outputs=[ip_stop, ip_weight], queue=False, show_progress=False)
                                     ip_ad_cols.append(ad_col)
                         ip_advanced = gr.Checkbox(label='Advanced', value=modules.config.default_image_prompt_advanced_checkbox, container=False)
-                        if SUNSIDE_PRODUCT:
+                        if SUNSIDE_PRODUCT and not luna_enabled():
                             gr.HTML(
                                 '<p style="color:#f59e0b"><b>Sunside:</b> FaceSwap / Face lock вимкнено — '
                                 'на Colab валить сесію (OOM). Однаковість обличчя: Character + промпт.</p>'
@@ -739,7 +744,8 @@ with shared.gradio_root:
                     minimum=1,
                     maximum=modules.config.default_max_image_number,
                     step=1,
-                    value=modules.config.default_image_number,
+                    value=1 if luna_enabled() else modules.config.default_image_number,
+                    interactive=not luna_enabled(),
                 )
 
                 output_format = gr.Radio(label='Output Format',
