@@ -1,0 +1,68 @@
+{
+  "default_model": "CyberRealisticXLPlay_V10.0_FP16.safetensors",
+  "default_refiner": "None",
+  "default_refiner_switch": 0.5,
+  "default_loras": [
+    [
+      false,
+      "None",
+      1
+    ],
+    [
+      false,
+      "None",
+      1
+    ],
+    [
+      false,
+      "None",
+      1
+    ],
+    [
+      false,
+      "None",
+      1
+    ],
+    [
+      false,
+      "None",
+      1
+    ]
+  ],
+  "default_cfg_scale": 4,
+  "default_sample_sharpness": 1,
+  "default_sampler": "dpmpp_2m_sde_gpu",
+  "default_scheduler": "karras",
+  "default_performance": "Speed",
+  "default_prompt": "",
+  "default_prompt_negative": "studio lighting, softbox, cinematic, airbrushed, polished, glamour, plastic skin, waxy skin, doll face, bad anatomy, extra limbs, deformed, bad hands, lowres, blurry, jpeg artifacts, watermark, text, cartoon, anime, cgi, tattoo, tattoos, tattooed, inked, body ink, tribal tattoo, sleeve tattoo, neck tattoo, face tattoo, hand tattoo, writing on skin",
+  "default_styles": [
+    "Fooocus Semi Realistic"
+  ],
+  "default_aspect_ratio": "768*1344",
+  "available_aspect_ratios": [
+    "768*1344",
+    "1024*1024",
+    "1344*768",
+    "1216*832"
+  ],
+  "default_overwrite_step": -1,
+  "default_image_number": 1,
+  "default_max_image_number": 32,
+  "default_black_out_nsfw": false,
+  "default_developer_debug_mode_checkbox": false,
+  "default_enhance_checkbox": false,
+  "default_advanced_checkbox": false,
+  "default_pro_mode_enabled": false,
+  "default_pro_mode_detail_pass_enabled": false,
+  "default_pro_mode_structure_control_enabled": false,
+  "default_image_prompt_checkbox": false,
+  "default_image_prompt_advanced_checkbox": false,
+  "default_selected_image_input_tab_id": "uov_tab",
+  "checkpoint_downloads": {
+    "CyberRealisticXLPlay_V10.0_FP16.safetensors": "https://huggingface.co/cyberdelia/CyberRealisticXL/resolve/main/CyberRealisticXLPlay_V10.0_FP16.safetensors"
+  },
+  "embeddings_downloads": {},
+  "lora_downloads": {},
+  "previous_default_models": []
+}
