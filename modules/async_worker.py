@@ -230,6 +230,10 @@ class AsyncTask:
             def build_export_prefix(*_a, **_k):
                 return 'sunside'
 
+        from modules.luna import enabled, bind_reference
+        if enabled():
+            self.character_enabled = False
+
         self.export_prefix = build_export_prefix(
             self.character_name if self.character_enabled else None,
             self.style_selections,
@@ -287,6 +291,8 @@ class AsyncTask:
             self.vary_image = args.pop()
         if self.vary_enabled and self.vary_image is not None:
             self._configure_gallery_vary()
+        if enabled():
+            bind_reference(self, cn_ip_face)
 
     def _configure_gallery_vary(self):
         """Run Fooocus Vary (Subtle/Strong) on a gallery image — coherent whole-frame variants."""
