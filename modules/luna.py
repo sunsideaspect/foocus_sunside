@@ -46,3 +46,64 @@ def bind_reference(task, face_key):
         if not text.startswith(prefix):
             setattr(task, field, prefix + (", " + text if text else ""))
     print(f"[LUNA] IP-Adapter Face | weight={weight} | stop=0.90")
+
+
+def using_cache():
+    return enabled() and bool(os.environ.get("LUNA_FACE_CACHE"))
+
+
+def prepare_and_restart():
+    """Encode before SDXL. execv releases the encoder process's CPU and GPU memory."""
+    import sys
+    import tempfile
+    import numpy as np
+    from pathlib import Path
+    from modules import config
+    from modules.patch import patch_all
+    patch_all()
+    from extras import face_crop, ip_adapter
+    from modules.util import HWC3, resize_image
+
+    ref = Path(os.environ["LUNA_REFERENCE"]).resolve()
+    print("[LUNA] 1/2 · Preparing reference before SDXL", flush=True)
+    image = face_crop.crop_image(HWC3(reference(str(ref)).copy()))
+    if not face_crop.faceRestoreHelper.all_landmarks_5:
+        raise RuntimeError("[LUNA] No face detected in reference")
+    image = resize_image(image, width=224, height=224, resize_mode=0)
+    face_crop.faceRestoreHelper = None
+    import gc
+    gc.collect()
+    paths = config.downloading_ip_adapters("face")
+    ip_adapter.load_ip_adapter(*paths)
+    pairs = ip_adapter.preprocess(image, ip_adapter_path=paths[2])
+    parts = {}
+    for prefix, values in zip(("c", "u"), pairs):
+        if len(values) != len(ip_adapter.SD_XL_CHANNELS):
+            raise RuntimeError("[LUNA] Unexpected number of SDXL attention tensors")
+        for i, tensor in enumerate(values):
+            parts[f"{prefix}{i}"] = tensor.detach().float().cpu().numpy()
+    with tempfile.NamedTemporaryFile(dir=ref.parent, prefix=".luna-", suffix=".npz", delete=False) as f:
+        np.savez(f, **parts)
+        os.environ["LUNA_FACE_CACHE"] = f.name
+    print(f"[LUNA] 2/2 · Face cache {os.path.getsize(f.name)//1024} KiB. Restarting for SDXL", flush=True)
+    os.execv(sys.executable, [sys.executable, "-u", *sys.argv])
+
+
+@lru_cache(maxsize=1)
+def cached_face():
+    import numpy as np
+    import torch
+    from extras.ip_adapter import SD_XL_CHANNELS
+    path = os.environ["LUNA_FACE_CACHE"]
+    with np.load(path, allow_pickle=False) as data:
+        result = []
+        for prefix in ("c", "u"):
+            group = []
+            for i, width in enumerate(SD_XL_CHANNELS):
+                a = data[f"{prefix}{i}"]
+                if a.ndim != 3 or a.shape[0] != 1 or a.shape[-1] != width or not np.isfinite(a).all():
+                    raise ValueError(f"[LUNA] Bad cached tensor {prefix}{i}")
+                group.append(torch.from_numpy(a))
+            result.append(group)
+    print("[LUNA] Face cache active · SDXL only", flush=True)
+    return tuple(result)
