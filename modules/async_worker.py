@@ -344,6 +344,7 @@ def worker():
     import modules.inpaint_worker as inpaint_worker
     import modules.constants as constants
     import extras.ip_adapter as ip_adapter
+    from modules import luna
     import extras.face_crop
     import fooocus_version
     import args_manager
@@ -703,6 +704,9 @@ def worker():
             if async_task.debugging_cn_preprocessor:
                 yield_result(async_task, cn_img, current_progress, async_task.black_out_nsfw, do_not_show_finished_images=True)
         for task in async_task.cn_tasks[flags.cn_ip_face]:
+            if luna.using_cache():
+                task[0] = luna.cached_face()
+                continue
             cn_img, cn_stop, cn_weight = task
             cn_img = HWC3(cn_img)
 
@@ -1198,7 +1202,7 @@ def worker():
                 controlnet_cpds_path = modules.config.downloading_controlnet_cpds()
             if len(async_task.cn_tasks[flags.cn_ip]) > 0:
                 clip_vision_path, ip_negative_path, ip_adapter_path = modules.config.downloading_ip_adapters('ip')
-            if len(async_task.cn_tasks[flags.cn_ip_face]) > 0:
+            if len(async_task.cn_tasks[flags.cn_ip_face]) > 0 and not luna.using_cache():
                 clip_vision_path, ip_negative_path, ip_adapter_face_path = modules.config.downloading_ip_adapters(
                     'face')
         if async_task.current_tab == 'enhance' and async_task.enhance_input_image is not None:
