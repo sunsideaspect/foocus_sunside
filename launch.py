@@ -92,6 +92,11 @@ if args.hf_mirror is not None:
 from modules import config
 from modules.hash_cache import init_cache
 
+if __name__ == "__main__" and os.environ.get("SUNSIDE_LUNA") == "1":
+    from modules import luna
+    if not luna.using_cache():
+        luna.prepare_and_restart()
+
 os.environ["U2NET_HOME"] = config.path_inpaint
 
 os.environ['GRADIO_TEMP_DIR'] = config.temp_path
